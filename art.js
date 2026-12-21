@@ -143,7 +143,9 @@ const PetArt = (() => {
     const options={...stats,hat:save.hat,night};
     const text=(x,y,t,size,color="#fff7de")=>'<text x="'+x+'" y="'+y+'" font-family="Verdana,Microsoft YaHei,sans-serif" font-size="'+size+'" fill="'+color+'" font-weight="bold">'+escape(t)+'</text>';
     const who=data.demo?"DEMO":"@"+data.login;
-    return svg(800,240,rect(0,0,800,240,ink)+group(8,8,1,scene(options).replace(/<svg[^>]*>|<\/svg>/g,""))+
+    const framed='<defs><clipPath id="pet-card-frame"><rect x="8" y="8" width="400" height="224"/></clipPath></defs>'+
+      '<g clip-path="url(#pet-card-frame)">'+group(8,8,1,scene(options).replace(/<svg[^>]*>|<\/svg>/g,""))+'</g>';
+    return svg(800,240,rect(0,0,800,240,ink)+framed+
       text(435,46,"GitPet  /  "+who,who.length>22?12:18,"#9be5be")+
       text(435,95,save.name+"  ·  Lv."+stats.level,[...save.name].length>7?18:24)+
       text(435,136,data.commits+(data.commits===1?" commit":" commits")+"   /   "+data.stars+(data.stars===1?" star":" stars"),16)+
