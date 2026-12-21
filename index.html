@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f4e8">
+<title>GitPet · 像素养成小屋</title>
+<meta name="description" content="每次提交，都让你的小龙长大一点。用公开 GitHub 数据养一只像素伙伴，生成你的 README 卡片。">
+<link rel="icon" href="docs/icon.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="game.js"></script>
+<script defer src="art.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <a href="./" class="brand"><img src="docs/icon.svg" alt="" width="48" height="48">GitPet</a>
+  <nav>
+    <button class="flat" id="guide">怎么玩</button>
+    <a class="repo" href="https://github.com/Formxlity/GitPet" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M8 5 2 12l6 7m8-14 6 7-6 7M14 2l-4 20"/></svg>GitHub ↗</a>
+  </nav>
+</header>
+<main>
+  <section class="play card">
+    <div id="scene">
+      <button id="touch" aria-label="摸摸小龙"></button>
+      <div id="place"><i></i> 松果山谷</div>
+      <button id="sun" aria-label="切换昼夜" title="切换昼夜"></button>
+      <div id="speech">今天也要一起写代码吗？</div>
+      <span id="effect"></span>
+    </div>
+    <div class="actions">
+      <button id="pat" class="action"><span data-icon="heart"></span>摸摸</button>
+      <button id="feed" class="action"><span data-icon="apple"></span>喂食</button>
+      <button id="closet" class="action"><span data-icon="shirt"></span>换装</button>
+      <button id="simulate" class="action green"><span data-icon="plus"></span><span id="simLabel">模拟提交</span></button>
+    </div>
+  </section>
+  <aside class="card info">
+    <div class="identity">
+      <strong id="name"></strong><button id="rename" class="flat" title="给小龙改名" aria-label="给小龙改名">✎</button>
+      <span id="stage"></span>
+    </div>
+    <button id="evolve" class="flat">查看进化图鉴 →</button>
+    <div class="level"><b id="level"></b><span id="xp"></span></div>
+    <div class="rail"><i id="fill"></i></div>
+    <div class="numbers">
+      <div><span data-icon="commit"></span>提交<b id="commits"></b></div>
+      <div><span data-icon="star"></span>Star<b id="stars"></b></div>
+      <div><span data-icon="fire"></span>连续<b id="streak"></b></div>
+    </div>
+    <div class="wallet"><span data-icon="coin"></span>金币 <strong id="coins"></strong><span data-icon="heart"></span>亲密度 <strong id="bond"></strong></div>
+    <button id="share" class="gold">生成宠物卡片 <span>↗</span></button>
+  </aside>
+  <section class="card sync">
+    <div class="account">
+      <span id="mode">试玩中</span><b id="account">用 GitHub 养小龙</b>
+      <p id="source">输入用户名，读取公开提交和 Star。无需登录。</p>
+    </div>
+    <form id="connect">
+      <label><span>@</span><input aria-label="GitHub 用户名" id="username" type="text" maxlength="40" required placeholder="GitHub 用户名" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"></label>
+      <button id="sync" class="green" type="submit">同步</button>
+    </form>
+    <button id="back" class="flat" hidden>回到试玩</button>
+    <p id="notice" role="status" hidden></p>
+  </section>
+</main>
+<footer><span>GitPet &nbsp;/&nbsp; v1.0</span><span>进度保存在本浏览器 · <button class="flat" id="privacy">数据说明</button></span></footer>
+<dialog id="modal">
+ <div class="dialog-head"><h2 id="title"></h2><button id="close" aria-label="关闭">×</button></div>
+ <div id="content"></div><p id="message" role="status"></p>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>
